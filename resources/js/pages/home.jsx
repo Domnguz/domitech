@@ -1,3 +1,4 @@
+import ScrollProgressBar from '../components/ScrollProgressBar';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Services from '../components/Services';
@@ -9,6 +10,7 @@ import WhatsAppButton from '../components/WhatsAppButton';
 export default function Home() {
     return (
         <div className="min-h-screen overflow-x-hidden bg-[#050505] text-[#f5f5f5]">
+            <ScrollProgressBar />
             <Navbar />
             <main>
                 <Hero />

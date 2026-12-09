@@ -112,11 +112,48 @@ a {
     animation: domi-fade-up 0.35s ease-out both;
 }
 
+/* Scroll-reveal ultraligero (GPU transform + opacity, sin librerías pesadas) */
+.domi-reveal {
+    opacity: 0;
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.domi-reveal[data-reveal='up'] {
+    transform: translate3d(0, 26px, 0);
+}
+
+.domi-reveal[data-reveal='left'] {
+    transform: translate3d(-24px, 0, 0);
+}
+
+.domi-reveal[data-reveal='right'] {
+    transform: translate3d(24px, 0, 0);
+}
+
+.domi-reveal[data-reveal='scale'] {
+    transform: scale(0.95) translate3d(0, 14px, 0);
+}
+
+.domi-reveal[data-visible='true'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .animate-scroll-cue,
     .animate-wheel-drop,
     .animate-fade-up {
         animation: none;
+    }
+
+    .domi-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }
 

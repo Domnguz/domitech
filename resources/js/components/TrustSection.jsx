@@ -1,3 +1,4 @@
+import Reveal from './Reveal';
 import { TRUST_ITEMS } from '../data/domitechData';
 
 export default function TrustSection() {
@@ -9,7 +10,7 @@ export default function TrustSection() {
             <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
                 {/* FILA SUPERIOR: COMPROMISO + MASCOTA PERRITO DOMITECH */}
                 <div className="grid grid-cols-[1.15fr_0.85fr] items-center gap-4 lg:gap-12">
-                    <div>
+                    <Reveal variant="left">
                         <p className="font-brand text-[10px] font-bold uppercase tracking-[0.24em] text-[#8c522d]">
                             Compromiso DomiTech
                         </p>
@@ -26,23 +27,26 @@ export default function TrustSection() {
                             <strong className="text-[#111]">Tumbes</strong>. Te mostramos lo que
                             encontramos y tú siempre decides.
                         </p>
-                    </div>
+                    </Reveal>
 
-                    <div className="flex justify-center lg:justify-end">
+                    <Reveal variant="scale" delay={100} className="flex justify-center lg:justify-end">
                         <img
                             src="/images/services/perrito-domitech.png"
                             alt="Mascota oficial DomiTech"
                             className="h-auto w-[140px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] sm:w-[200px] lg:w-[260px]"
                         />
-                    </div>
+                    </Reveal>
                 </div>
 
-                {/* 3 PILARES COMPACTOS */}
+                {/* 3 PILARES COMPACTOS CON APARICIÓN ESCALONADA */}
                 <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:mt-10 lg:gap-5">
-                    {TRUST_ITEMS.map((item) => (
-                        <article
+                    {TRUST_ITEMS.map((item, idx) => (
+                        <Reveal
                             key={item.number}
-                            className="rounded-xl border border-black/15 bg-[#ecece9] p-4 sm:p-5"
+                            as="article"
+                            variant="up"
+                            delay={idx * 90}
+                            className="rounded-xl border border-black/15 bg-[#ecece9] p-4 transition-transform duration-300 hover:-translate-y-0.5 sm:p-5"
                         >
                             <span className="font-brand text-[11px] font-bold text-[#a06037]">
                                 {item.number}
@@ -53,7 +57,7 @@ export default function TrustSection() {
                             <p className="mt-1 text-[13px] leading-snug text-[#4c4c4c] sm:text-[14px]">
                                 {item.text}
                             </p>
-                        </article>
+                        </Reveal>
                     ))}
                 </div>
             </div>

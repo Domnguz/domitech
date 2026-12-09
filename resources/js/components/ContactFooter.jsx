@@ -1,4 +1,5 @@
 import { MapPin, Phone, ArrowUpRight } from 'lucide-react';
+import Reveal from './Reveal';
 import { BRAND, QUICK_TOPICS, buildWhatsappUrl } from '../data/domitechData';
 
 export default function ContactFooter() {
@@ -10,7 +11,7 @@ export default function ContactFooter() {
             <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8">
                 <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-12">
                     {/* IZQUIERDA: LLAMADO A LA ACCIÓN */}
-                    <div>
+                    <Reveal variant="up">
                         <p className="font-brand text-[10px] font-bold uppercase tracking-[0.24em] text-[#d9915f]">
                             Contacto directo · {BRAND.city}
                         </p>
@@ -32,23 +33,24 @@ export default function ContactFooter() {
                                 {BRAND.phoneDisplay}
                             </span>
                         </div>
-                    </div>
+                    </Reveal>
 
                     {/* DERECHA: 4 BOTONES RÁPIDOS DIRECTOS A WHATSAPP */}
                     <div className="grid gap-2.5 sm:grid-cols-2">
-                        {QUICK_TOPICS.map((topic) => (
-                            <a
-                                key={topic.id}
-                                href={buildWhatsappUrl(topic.message)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#0e1013] px-4 py-3.5 transition-colors hover:border-[#c17a4b] hover:bg-[#171412]"
-                            >
-                                <span className="font-brand text-[11px] font-bold uppercase tracking-[0.05em] text-white">
-                                    {topic.label}
-                                </span>
-                                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#d9915f] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                            </a>
+                        {QUICK_TOPICS.map((topic, idx) => (
+                            <Reveal key={topic.id} variant="up" delay={idx * 75}>
+                                <a
+                                    href={buildWhatsappUrl(topic.message)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#0e1013] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c17a4b] hover:bg-[#171412]"
+                                >
+                                    <span className="font-brand text-[11px] font-bold uppercase tracking-[0.05em] text-white">
+                                        {topic.label}
+                                    </span>
+                                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#d9915f] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                </a>
+                            </Reveal>
                         ))}
                     </div>
                 </div>

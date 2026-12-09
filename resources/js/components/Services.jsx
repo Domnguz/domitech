@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Expand, X } from 'lucide-react';
+import Reveal from './Reveal';
 import { SERVICE_TABS, buildWhatsappUrl } from '../data/domitechData';
 
 export default function Services() {
@@ -34,7 +35,10 @@ export default function Services() {
         >
             <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
                 {/* CABECERA COMPACTA */}
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <Reveal
+                    variant="up"
+                    className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+                >
                     <div>
                         <p className="font-brand text-[10px] font-bold uppercase tracking-[0.24em] text-[#8c522d]">
                             Qué hacemos en Tumbes
@@ -70,15 +74,19 @@ export default function Services() {
                             );
                         })}
                     </div>
-                </div>
+                </Reveal>
 
-                {/* CONTENIDO DEL TAB ACTIVO (CABE EN 1 PANTALLA ANDROID) */}
+                {/* CONTENIDO DEL TAB ACTIVO */}
                 <div
                     key={activeTab.id}
                     className="animate-fade-up mt-5 grid gap-4 lg:mt-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-8"
                 >
                     {/* IMAGEN SIN RECORTES */}
-                    <div className="overflow-hidden rounded-2xl border border-black/15 bg-[#060606] shadow-[0_18px_45px_rgba(0,0,0,0.16)]">
+                    <Reveal
+                        variant="scale"
+                        delay={80}
+                        className="overflow-hidden rounded-2xl border border-black/15 bg-[#060606] shadow-[0_18px_45px_rgba(0,0,0,0.16)]"
+                    >
                         <button
                             type="button"
                             onClick={() => setZoomSrc(currentImage)}
@@ -88,7 +96,7 @@ export default function Services() {
                             <img
                                 src={currentImage}
                                 alt={activeTab.alt}
-                                className={`h-full w-full ${
+                                className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
                                     activeTab.imageFit === 'contain'
                                         ? 'object-contain p-1'
                                         : 'object-cover'
@@ -100,7 +108,6 @@ export default function Services() {
                             </span>
                         </button>
 
-                        {/* Sub-selector ligero solo en Mantenimiento para ver las 4 fotos */}
                         {activeTab.gallery && (
                             <div className="grid grid-cols-4 gap-1 border-t border-white/10 bg-[#0d0e10] p-1.5">
                                 {activeTab.gallery.map((pic, i) => (
@@ -119,10 +126,14 @@ export default function Services() {
                                 ))}
                             </div>
                         )}
-                    </div>
+                    </Reveal>
 
                     {/* LISTA CLARA Y BREVE (3 PUNTOS) */}
-                    <div className="rounded-2xl border border-black/15 bg-[#ecece9] p-4 sm:p-6 lg:p-7">
+                    <Reveal
+                        variant="up"
+                        delay={150}
+                        className="rounded-2xl border border-black/15 bg-[#ecece9] p-4 sm:p-6 lg:p-7"
+                    >
                         <div className="flex items-center justify-between gap-2">
                             <h3 className="font-brand text-[18px] font-black uppercase tracking-[-0.02em] text-[#111] sm:text-[22px]">
                                 {activeTab.title}
@@ -163,11 +174,11 @@ export default function Services() {
                             {activeTab.ctaText}
                             <ArrowUpRight className="h-4 w-4" />
                         </a>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
 
-            {/* LIGHTBOX SIMPLE SIN ANIMACIONES PESADAS */}
+            {/* LIGHTBOX SIMPLE */}
             {zoomSrc && (
                 <div
                     onClick={() => setZoomSrc(null)}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, ArrowUpRight } from 'lucide-react';
+import Reveal from './Reveal';
 import { PLANS, buildWhatsappUrl } from '../data/domitechData';
 
 export default function ServicePlans() {
@@ -18,7 +19,10 @@ export default function ServicePlans() {
         >
             <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
                 {/* CABECERA */}
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <Reveal
+                    variant="up"
+                    className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+                >
                     <div>
                         <p className="font-brand text-[10px] font-bold uppercase tracking-[0.24em] text-[#d9915f]">
                             Planes de mantenimiento · Consolas
@@ -30,10 +34,10 @@ export default function ServicePlans() {
                     <p className="max-w-[400px] text-[13.5px] text-neutral-400 sm:text-right sm:text-[14px]">
                         Para flasheo PS2/PS3/PS4, PC, laptops u Office te damos el precio exacto por WhatsApp.
                     </p>
-                </div>
+                </Reveal>
 
-                {/* MÓVIL (ANDROID): SELECTOR COMPACTO -> CABE EN 1 PANTALLA SIN SCROLL ETERNO */}
-                <div className="mt-5 lg:hidden">
+                {/* MÓVIL (ANDROID): SELECTOR COMPACTO */}
+                <Reveal variant="up" delay={90} className="mt-5 lg:hidden">
                     <div
                         role="tablist"
                         aria-label="Seleccionar plan"
@@ -68,17 +72,23 @@ export default function ServicePlans() {
                     <div className="animate-fade-up mt-3.5" key={activeMobilePlan.id}>
                         <PlanCard plan={activeMobilePlan} />
                     </div>
-                </div>
+                </Reveal>
 
-                {/* PC: 3 COLUMNAS LIMPIAS */}
+                {/* PC: 3 COLUMNAS CON APARICIÓN ESCALONADA */}
                 <div className="mt-8 hidden gap-5 lg:grid lg:grid-cols-3">
-                    {PLANS.map((plan) => (
-                        <PlanCard key={plan.id} plan={plan} />
+                    {PLANS.map((plan, idx) => (
+                        <Reveal key={plan.id} variant="up" delay={idx * 100}>
+                            <PlanCard plan={plan} />
+                        </Reveal>
                     ))}
                 </div>
 
                 {/* BARRA COMPACTA PARA FLASHEO / PC / OFFICE */}
-                <div className="mt-4 flex flex-col items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center sm:flex-row sm:text-left lg:mt-6">
+                <Reveal
+                    variant="up"
+                    delay={180}
+                    className="mt-4 flex flex-col items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center sm:flex-row sm:text-left lg:mt-6"
+                >
                     <span className="text-[13px] text-neutral-300">
                         ¿Buscas <strong className="text-white">flasheo PS2/PS3/PS4</strong>,{' '}
                         <strong className="text-white">limpieza/mejora de PC</strong> o{' '}
@@ -93,7 +103,7 @@ export default function ServicePlans() {
                         Cotizar ahora
                         <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-                </div>
+                </Reveal>
             </div>
         </section>
     );
@@ -102,7 +112,7 @@ export default function ServicePlans() {
 function PlanCard({ plan }) {
     return (
         <article
-            className={`flex flex-col rounded-2xl border p-5 sm:p-6 ${
+            className={`flex h-full flex-col rounded-2xl border p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6 ${
                 plan.featured
                     ? 'border-[#c17a4b]/70 bg-[#121417]'
                     : 'border-white/12 bg-[#0d0f12]'
@@ -141,11 +151,12 @@ function PlanCard({ plan }) {
                 href={buildWhatsappUrl(plan.whatsappText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`font-brand mt-5 flex w-full items-center justify-between rounded-xl px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors ${
+                className={`font-brand mt-auto flex w-full items-center justify-between rounded-xl px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors ${
                     plan.featured
                         ? 'bg-[#c17a4b] text-black hover:bg-[#e2a77c]'
                         : 'bg-white text-black hover:bg-[#e2a77c]'
                 }`}
+                style={{ marginTop: '1.25rem' }}
             >
                 <span>Elegir {plan.name}</span>
                 <ArrowUpRight className="h-4 w-4" />
