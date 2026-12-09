@@ -11,7 +11,7 @@
     >
     <meta
         name="keywords"
-        content="DomiTech, Tumbes, flasheo PS2 Tumbes, flasheo PS3 Tumbes, flasheo PS4 Tumbes, mantenimiento PS4 Tumbes, limpieza de PC Tumbes, servicio técnico consolas Tumbes, pasta térmica Arctic MX-4"
+        content="DomiTech, Tumbes, flasheo PS2 Tumbes, flasheo PS3 Tumbes, flasheo PS4 Tumbes, mantenimiento PS4 Tumbes, limpieza de PC Tumbes, servicio técnico consolas Tumbes, pasta térmica Arctic MX-6"
     >
     <meta name="theme-color" content="#050505">
 

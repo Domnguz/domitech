@@ -67,8 +67,8 @@ export const SERVICE_TABS = [
             },
             {
                 badge: '02',
-                title: 'Pasta térmica MX-4',
-                desc: 'Menor ruido y mejores temperaturas en el clima de Tumbes.',
+                title: 'Pasta térmica Arctic MX-6',
+                desc: 'Alto rendimiento térmico y menor ruido en el clima de Tumbes.',
             },
             {
                 badge: '03',
@@ -122,48 +122,32 @@ export const PLANS = [
         name: 'Esencial',
         tag: 'Mantenimiento',
         price: 'S/ 69',
-        summary: 'Limpieza interna + pasta Arctic MX-4 para tu consola.',
+        summary: 'Limpieza interna completa + pasta térmica Arctic MX-6 de alto rendimiento.',
         features: [
             'Limpieza interna y ventilador',
             'Limpieza de disipador',
-            'Pasta térmica Arctic MX-4',
-            'Prueba final',
+            'Pasta térmica Arctic MX-6 (mejor transferencia)',
+            'Prueba final de funcionamiento',
         ],
         featured: false,
         whatsappText:
-            'Hola DomiTech, me interesa el plan Esencial (S/69) en Tumbes.',
+            'Hola DomiTech, me interesa el plan Esencial (S/69 con Arctic MX-6) en Tumbes.',
     },
     {
         id: 'plus',
         name: 'Plus',
         tag: 'Más elegido',
         price: 'S/ 99',
-        summary: 'Mantenimiento completo + revisión térmica y de disco.',
+        summary: 'Mantenimiento completo con Arctic MX-6 + revisión térmica y de disco.',
         features: [
-            'Todo lo del plan Esencial',
+            'Todo lo del plan Esencial (con Arctic MX-6)',
             'Diagnóstico de HDD / SSD',
             'Control de temperaturas',
-            'Revisión general de puertos',
+            'Revisión general de puertos y fotos del proceso',
         ],
         featured: true,
         whatsappText:
             'Hola DomiTech, me interesa el plan Plus (S/99) en Tumbes.',
-    },
-    {
-        id: 'pro',
-        name: 'Pro',
-        tag: 'Revisión total',
-        price: 'S/ 139',
-        summary: 'Limpieza profunda de fuente, lector y sistema térmico.',
-        features: [
-            'Todo lo del plan Plus',
-            'Limpieza profunda de fuente',
-            'Revisión de thermal pads y lector',
-            'Fotos del proceso',
-        ],
-        featured: false,
-        whatsappText:
-            'Hola DomiTech, me interesa el plan Pro (S/139) en Tumbes.',
     },
 ];
 

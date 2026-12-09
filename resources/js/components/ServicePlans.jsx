@@ -21,7 +21,7 @@ export default function ServicePlans() {
                 {/* CABECERA */}
                 <Reveal
                     variant="up"
-                    className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
+                    className="mx-auto flex max-w-[920px] flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"
                 >
                     <div>
                         <p className="font-brand text-[10px] font-bold uppercase tracking-[0.24em] text-[#d9915f]">
@@ -36,12 +36,12 @@ export default function ServicePlans() {
                     </p>
                 </Reveal>
 
-                {/* MÓVIL (ANDROID): SELECTOR COMPACTO */}
+                {/* MÓVIL (ANDROID): SELECTOR COMPACTO DE 2 PLANES */}
                 <Reveal variant="up" delay={90} className="mt-5 lg:hidden">
                     <div
                         role="tablist"
                         aria-label="Seleccionar plan"
-                        className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/10 bg-[#101215] p-1"
+                        className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#101215] p-1"
                     >
                         {PLANS.map((plan) => {
                             const active = plan.id === activeMobilePlan.id;
@@ -52,7 +52,7 @@ export default function ServicePlans() {
                                     role="tab"
                                     aria-selected={active}
                                     onClick={() => setMobilePlanId(plan.id)}
-                                    className={`rounded-lg py-2 text-center transition-colors ${
+                                    className={`rounded-lg py-2.5 text-center transition-colors ${
                                         active
                                             ? 'bg-[#c17a4b] text-black'
                                             : 'text-neutral-300 hover:bg-white/5'
@@ -74,8 +74,8 @@ export default function ServicePlans() {
                     </div>
                 </Reveal>
 
-                {/* PC: 3 COLUMNAS CON APARICIÓN ESCALONADA */}
-                <div className="mt-8 hidden gap-5 lg:grid lg:grid-cols-3">
+                {/* PC: 2 COLUMNAS EQUILIBRADAS Y CENTRADAS */}
+                <div className="mx-auto mt-8 hidden max-w-[920px] gap-6 lg:grid lg:grid-cols-2">
                     {PLANS.map((plan, idx) => (
                         <Reveal key={plan.id} variant="up" delay={idx * 100}>
                             <PlanCard plan={plan} />
@@ -87,7 +87,7 @@ export default function ServicePlans() {
                 <Reveal
                     variant="up"
                     delay={180}
-                    className="mt-4 flex flex-col items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center sm:flex-row sm:text-left lg:mt-6"
+                    className="mx-auto mt-4 flex max-w-[920px] flex-col items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center sm:flex-row sm:text-left lg:mt-6"
                 >
                     <span className="text-[13px] text-neutral-300">
                         ¿Buscas <strong className="text-white">flasheo PS2/PS3/PS4</strong>,{' '}
