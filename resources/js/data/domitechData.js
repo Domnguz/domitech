@@ -67,8 +67,8 @@ export const SERVICE_TABS = [
             },
             {
                 badge: '02',
-                title: 'Pasta térmica Arctic MX-6',
-                desc: 'Alto rendimiento térmico y menor ruido en el clima de Tumbes.',
+                title: 'Pasta térmica Arctic MX-4 y MX-6',
+                desc: 'MX-4 en el plan Esencial o MX-6 en el plan Plus (mayor rendimiento térmico y menos ruido).',
             },
             {
                 badge: '03',
@@ -122,32 +122,39 @@ export const PLANS = [
         name: 'Esencial',
         tag: 'Mantenimiento',
         price: 'S/ 69',
-        summary: 'Limpieza interna completa + pasta térmica Arctic MX-6 de alto rendimiento.',
+        pasteName: 'Arctic MX-4',
+        pasteNote:
+            'Pasta térmica confiable de buen rendimiento para mantenimiento estándar y uso diario.',
+        summary: 'Limpieza interna completa + pasta térmica Arctic MX-4.',
         features: [
             'Limpieza interna y ventilador',
             'Limpieza de disipador',
-            'Pasta térmica Arctic MX-6 (mejor transferencia)',
+            'Pasta térmica Arctic MX-4',
             'Prueba final de funcionamiento',
         ],
         featured: false,
         whatsappText:
-            'Hola DomiTech, me interesa el plan Esencial (S/69 con Arctic MX-6) en Tumbes.',
+            'Hola DomiTech, me interesa el plan Esencial (S/69 con Arctic MX-4) en Tumbes.',
     },
     {
         id: 'plus',
         name: 'Plus',
         tag: 'Más elegido',
         price: 'S/ 99',
-        summary: 'Mantenimiento completo con Arctic MX-6 + revisión térmica y de disco.',
+        pasteName: 'Arctic MX-6 · Mayor rendimiento',
+        pasteNote:
+            'Rinde hasta 20% más que la MX-4: transfiere mejor el calor, logra menores temperaturas, menos ruido del ventilador y mayor durabilidad.',
+        summary:
+            'Mantenimiento completo con Arctic MX-6 (superior a la MX-4) + revisión térmica y de disco.',
         features: [
-            'Todo lo del plan Esencial (con Arctic MX-6)',
+            'Limpieza interna completa + pasta Arctic MX-6',
             'Diagnóstico de HDD / SSD',
             'Control de temperaturas',
             'Revisión general de puertos y fotos del proceso',
         ],
         featured: true,
         whatsappText:
-            'Hola DomiTech, me interesa el plan Plus (S/99) en Tumbes.',
+            'Hola DomiTech, me interesa el plan Plus (S/99 con Arctic MX-6) en Tumbes.',
     },
 ];
 

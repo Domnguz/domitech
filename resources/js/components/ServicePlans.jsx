@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ArrowUpRight } from 'lucide-react';
+import { Check, ArrowUpRight, Thermometer } from 'lucide-react';
 import Reveal from './Reveal';
 import { PLANS, buildWhatsappUrl } from '../data/domitechData';
 
@@ -77,7 +77,7 @@ export default function ServicePlans() {
                 {/* PC: 2 COLUMNAS EQUILIBRADAS Y CENTRADAS */}
                 <div className="mx-auto mt-8 hidden max-w-[920px] gap-6 lg:grid lg:grid-cols-2">
                     {PLANS.map((plan, idx) => (
-                        <Reveal key={plan.id} variant="up" delay={idx * 100}>
+                        <Reveal key={plan.id} variant="up" delay={idx * 100} className="h-full">
                             <PlanCard plan={plan} />
                         </Reveal>
                     ))}
@@ -135,6 +135,34 @@ function PlanCard({ plan }) {
                 {plan.summary}
             </p>
 
+            {plan.pasteName && (
+                <div
+                    className={`mt-3.5 rounded-xl border px-3.5 py-2.5 ${
+                        plan.featured
+                            ? 'border-[#c17a4b]/40 bg-[#c17a4b]/10'
+                            : 'border-white/10 bg-white/[0.03]'
+                    }`}
+                >
+                    <div className="flex items-center gap-1.5">
+                        <Thermometer
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                                plan.featured ? 'text-[#e2a77c]' : 'text-neutral-400'
+                            }`}
+                        />
+                        <span
+                            className={`font-brand text-[10px] font-bold uppercase tracking-[0.14em] ${
+                                plan.featured ? 'text-[#e2a77c]' : 'text-neutral-300'
+                            }`}
+                        >
+                            {plan.pasteName}
+                        </span>
+                    </div>
+                    <p className="mt-1 text-[12px] leading-snug text-neutral-300">
+                        {plan.pasteNote}
+                    </p>
+                </div>
+            )}
+
             <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
                 {plan.features.map((feat) => (
                     <li
@@ -147,20 +175,21 @@ function PlanCard({ plan }) {
                 ))}
             </ul>
 
-            <a
-                href={buildWhatsappUrl(plan.whatsappText)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`font-brand mt-auto flex w-full items-center justify-between rounded-xl px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors ${
-                    plan.featured
-                        ? 'bg-[#c17a4b] text-black hover:bg-[#e2a77c]'
-                        : 'bg-white text-black hover:bg-[#e2a77c]'
-                }`}
-                style={{ marginTop: '1.25rem' }}
-            >
-                <span>Elegir {plan.name}</span>
-                <ArrowUpRight className="h-4 w-4" />
-            </a>
+            <div className="mt-auto pt-5">
+                <a
+                    href={buildWhatsappUrl(plan.whatsappText)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`font-brand flex w-full items-center justify-between rounded-xl px-4 py-3 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors ${
+                        plan.featured
+                            ? 'bg-[#c17a4b] text-black hover:bg-[#e2a77c]'
+                            : 'bg-white text-black hover:bg-[#e2a77c]'
+                    }`}
+                >
+                    <span>Elegir {plan.name}</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                </a>
+            </div>
         </article>
     );
 }
