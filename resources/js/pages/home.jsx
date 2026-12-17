@@ -1,3 +1,4 @@
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import ScrollProgressBar from '../components/ScrollProgressBar';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
@@ -9,17 +10,21 @@ import WhatsAppButton from '../components/WhatsAppButton';
 
 export default function Home() {
     return (
-        <div className="min-h-screen overflow-x-hidden bg-[#050505] text-[#f5f5f5]">
-            <ScrollProgressBar />
-            <Navbar />
-            <main>
-                <Hero />
-                <Services />
-                <ServicePlans />
-                <TrustSection />
-            </main>
-            <ContactFooter />
-            <WhatsAppButton />
-        </div>
+        <LazyMotion features={domAnimation} strict>
+            <MotionConfig reducedMotion="user">
+                <div className="min-h-screen overflow-x-clip bg-[#050505] text-[#f5f5f5]">
+                    <ScrollProgressBar />
+                    <Navbar />
+                    <main>
+                        <Hero />
+                        <Services />
+                        <ServicePlans />
+                        <TrustSection />
+                    </main>
+                    <ContactFooter />
+                    <WhatsAppButton />
+                </div>
+            </MotionConfig>
+        </LazyMotion>
     );
 }

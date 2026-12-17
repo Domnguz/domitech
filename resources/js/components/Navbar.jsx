@@ -1,35 +1,78 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { BRAND, buildWhatsappUrl } from '../data/domitechData';
 
 const links = [
-    { name: 'Inicio', href: '#inicio' },
-    { name: 'Servicios', href: '#servicios' },
-    { name: 'Planes', href: '#planes' },
-    { name: 'Confianza', href: '#confianza' },
-    { name: 'Contacto', href: '#contacto' },
+    { id: 'inicio', name: 'Inicio', href: '#inicio' },
+    { id: 'servicios', name: 'Servicios', href: '#servicios' },
+    { id: 'planes', name: 'Planes', href: '#planes' },
+    { id: 'confianza', name: 'Confianza', href: '#confianza' },
+    { id: 'contacto', name: 'Contacto', href: '#contacto' },
 ];
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const [activeId, setActiveId] = useState('inicio');
 
     const whatsappUrl = buildWhatsappUrl(
         `Hola DomiTech, estoy en ${BRAND.city} y quiero consultar por sus servicios.`
     );
 
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 18);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    useEffect(() => {
+        const sections = links
+            .map((l) => document.getElementById(l.id))
+            .filter(Boolean);
+
+        if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        setActiveId(entry.target.id);
+                    }
+                }
+            },
+            { rootMargin: '-40% 0px -48% 0px', threshold: 0.01 }
+        );
+
+        sections.forEach((sec) => observer.observe(sec));
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <header className="sticky top-0 z-50 border-b border-white/10 bg-[#060606]/90 backdrop-blur-md">
-            <div className="mx-auto flex h-[60px] max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:h-[68px] lg:px-8">
+        <header
+            className={`sticky top-0 z-50 transition-all duration-300 ${
+                scrolled
+                    ? 'border-b border-[#c17a4b]/25 bg-[#060709]/88 shadow-[0_12px_36px_rgba(0,0,0,0.55)] backdrop-blur-xl'
+                    : 'border-b border-white/10 bg-[#060606]/80 backdrop-blur-md'
+            }`}
+        >
+            <div className="mx-auto flex h-[62px] max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:h-[70px] lg:px-8">
                 {/* LOGO */}
-                <a href="#inicio" className="flex items-center gap-2.5">
-                    <img
-                        src="/images/services/perrito-domitech.png"
-                        alt="DomiTech"
-                        className="h-9 w-9 rounded-lg border border-white/15 bg-[#121417] object-contain p-0.5"
-                    />
+                <a href="#inicio" className="group flex items-center gap-2.5">
+                    <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#121417] p-0.5 transition-colors group-hover:border-[#d9915f]/60">
+                        <img
+                            src="/images/services/perrito-domitech.webp"
+                            alt="DomiTech"
+                            width="36"
+                            height="36"
+                            decoding="async"
+                            className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                    </div>
                     <div className="leading-none">
                         <span className="font-brand block text-[16px] font-black uppercase tracking-[0.08em] text-white sm:text-[17px]">
-                            DOMI<span className="text-[#9fa5ab]">TECH</span>
+                            DOMI<span className="text-[#a5abb2]">TECH</span>
                         </span>
                         <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.22em] text-[#d9915f]">
                             Tumbes · Perú
@@ -37,29 +80,52 @@ export default function Navbar() {
                     </div>
                 </a>
 
-                {/* NAV PC */}
-                <nav className="hidden items-center gap-7 lg:flex" aria-label="Menú principal">
-                    {links.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            className="text-[13px] font-semibold tracking-[0.04em] text-neutral-300 transition-colors hover:text-white"
-                        >
-                            {link.name}
-                        </a>
-                    ))}
+                {/* NAV PC CON PILL DESLIZANTE FLUIDA */}
+                <nav
+                    className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 lg:flex"
+                    aria-label="Menú principal"
+                >
+                    {links.map((link) => {
+                        const isActive = activeId === link.id;
+                        return (
+                            <a
+                                key={link.id}
+                                href={link.href}
+                                className={`relative rounded-full px-4 py-1.5 text-[13px] font-semibold tracking-[0.04em] transition-colors ${
+                                    isActive
+                                        ? 'text-white'
+                                        : 'text-neutral-400 hover:text-white'
+                                }`}
+                            >
+                                {isActive && (
+                                    <m.span
+                                        layoutId="nav-active-pill"
+                                        transition={{
+                                            type: 'spring',
+                                            stiffness: 380,
+                                            damping: 32,
+                                        }}
+                                        className="absolute inset-0 -z-10 rounded-full border border-[#d9915f]/40 bg-[#c17a4b]/20"
+                                    />
+                                )}
+                                {link.name}
+                            </a>
+                        );
+                    })}
                 </nav>
 
                 {/* CTA PC */}
-                <a
+                <m.a
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-brand hidden items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-black transition-colors hover:bg-[#e2a77c] lg:inline-flex"
+                    className="font-brand hidden items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-black shadow-[0_6px_20px_rgba(255,255,255,0.12)] transition-colors hover:bg-[#e2a77c] lg:inline-flex"
                 >
                     WhatsApp
                     <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </m.a>
 
                 {/* BOTÓN MÓVIL */}
                 <button
@@ -67,40 +133,53 @@ export default function Navbar() {
                     onClick={() => setMenuOpen((v) => !v)}
                     aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
                     aria-expanded={menuOpen}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white lg:hidden"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-colors hover:border-[#d9915f]/50 lg:hidden"
                 >
                     {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </button>
             </div>
 
-            {/* MENÚ MÓVIL LIGERO */}
-            {menuOpen && (
-                <div className="border-t border-white/10 bg-[#080808] px-5 py-4 lg:hidden">
-                    <nav className="flex flex-col">
-                        {links.map((link) => (
+            {/* MENÚ MÓVIL CON ANIMACIÓN FLUIDA */}
+            <AnimatePresence>
+                {menuOpen && (
+                    <m.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden border-t border-white/10 bg-[#08090c]/95 backdrop-blur-xl lg:hidden"
+                    >
+                        <nav className="flex flex-col px-5 py-4">
+                            {links.map((link) => {
+                                const isActive = activeId === link.id;
+                                return (
+                                    <a
+                                        key={link.id}
+                                        href={link.href}
+                                        onClick={() => setMenuOpen(false)}
+                                        className={`flex items-center justify-between border-b border-white/10 py-3 text-sm font-semibold transition-colors ${
+                                            isActive ? 'text-[#e2a77c]' : 'text-neutral-200'
+                                        }`}
+                                    >
+                                        <span>{link.name}</span>
+                                        <span className="text-xs text-neutral-500">→</span>
+                                    </a>
+                                );
+                            })}
                             <a
-                                key={link.name}
-                                href={link.href}
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 onClick={() => setMenuOpen(false)}
-                                className="flex items-center justify-between border-b border-white/10 py-3 text-sm font-semibold text-neutral-200"
+                                className="font-brand mt-4 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f3c19b] to-[#c17a4b] py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-black"
                             >
-                                <span>{link.name}</span>
-                                <span className="text-xs text-neutral-500">→</span>
+                                Escribir por WhatsApp
+                                <ArrowUpRight className="h-4 w-4" />
                             </a>
-                        ))}
-                        <a
-                            href={whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setMenuOpen(false)}
-                            className="font-brand mt-4 flex items-center justify-center gap-2 rounded-full bg-white py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-black"
-                        >
-                            Escribir por WhatsApp
-                            <ArrowUpRight className="h-4 w-4" />
-                        </a>
-                    </nav>
-                </div>
-            )}
+                        </nav>
+                    </m.div>
+                )}
+            </AnimatePresence>
         </header>
     );
 }

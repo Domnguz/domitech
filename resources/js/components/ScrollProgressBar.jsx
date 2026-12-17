@@ -1,47 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { m, useScroll, useSpring } from 'framer-motion';
 
 export default function ScrollProgressBar() {
-    const barRef = useRef(null);
-
-    useEffect(() => {
-        let ticking = false;
-
-        const update = () => {
-            ticking = false;
-            const bar = barRef.current;
-            if (!bar) return;
-            const doc = document.documentElement;
-            const scrollable = doc.scrollHeight - window.innerHeight;
-            const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-            bar.style.transform = `scaleX(${progress})`;
-        };
-
-        const onScroll = () => {
-            if (!ticking) {
-                ticking = true;
-                requestAnimationFrame(update);
-            }
-        };
-
-        update();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll, { passive: true });
-
-        return () => {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-        };
-    }, []);
+    const { scrollYProgress } = useScroll();
+    const scaleX = useSpring(scrollYProgress, {
+        stiffness: 220,
+        damping: 32,
+        restDelta: 0.001,
+    });
 
     return (
         <div
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 right-0 top-0 z-[100] h-[2px] bg-transparent"
+            className="pointer-events-none fixed left-0 right-0 top-0 z-[100] h-[2.5px] bg-transparent"
         >
-            <div
-                ref={barRef}
-                style={{ transform: 'scaleX(0)' }}
-                className="h-full w-full origin-left bg-gradient-to-r from-[#a06037] via-[#e2a77c] to-white will-change-transform"
+            <m.div
+                style={{ scaleX }}
+                className="h-full w-full origin-left bg-gradient-to-r from-[#a06037] via-[#e2a77c] to-white shadow-[0_0_12px_rgba(226,167,124,0.75)] will-change-transform"
             />
         </div>
     );

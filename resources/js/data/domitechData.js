@@ -3,6 +3,9 @@ export const BRAND = {
     city: 'Tumbes, Perú',
     phone: '51908074316',
     phoneDisplay: '+51 908 074 316',
+    tiktokHandle: '@domitechh_',
+    tiktokUrl: 'https://www.tiktok.com/@domitechh_',
+    facebookName: 'DomiTech',
 };
 
 export function buildWhatsappUrl(message) {
@@ -20,14 +23,14 @@ export const SERVICE_TABS = [
         shortLabel: 'PS2 · PS3 · PS4',
         title: 'Flasheo de Consolas',
         subtitle: 'PS2, PS3 y PS4 listas para jugar sin forzar el lector.',
-        image: '/images/services/flasheo-consolas.jpg',
+        image: '/images/services/flasheo-consolas.webp',
         imageFit: 'cover',
         alt: 'Perrito DomiTech flasheando consolas PS2, PS3 y PS4',
         items: [
             {
                 badge: 'PS2',
                 title: 'Flasheo PS2',
-                desc: 'FreeMcBoot + OPL para jugar desde USB o disco duro.',
+                desc: 'Fortuna / FreeMcBoot + OPL para jugar desde USB o disco duro.',
             },
             {
                 badge: 'PS3',
@@ -50,14 +53,14 @@ export const SERVICE_TABS = [
         shortLabel: 'PS2 · PS3 · PS4',
         title: 'Mantenimiento de Consolas',
         subtitle: 'Limpieza profunda y cambio de pasta térmica para PS2, PS3 y PS4.',
-        image: '/images/services/mantenimiento-completo.png',
+        image: '/images/services/mantenimiento-completo.webp',
         imageFit: 'contain',
         alt: 'Mantenimiento completo interno de consola PlayStation - DomiTech',
         gallery: [
-            { label: 'Completo', src: '/images/services/mantenimiento-completo.png' },
-            { label: 'Limpieza', src: '/images/services/limpieza-interna.png' },
-            { label: 'Pasta', src: '/images/services/pasta-termica.png' },
-            { label: 'Ventilador', src: '/images/services/ventilacion.png' },
+            { label: 'Completo', src: '/images/services/mantenimiento-completo.webp' },
+            { label: 'Limpieza', src: '/images/services/limpieza-interna.webp' },
+            { label: 'Pasta', src: '/images/services/pasta-termica.webp' },
+            { label: 'Ventilador', src: '/images/services/ventilacion.webp' },
         ],
         items: [
             {
@@ -86,7 +89,7 @@ export const SERVICE_TABS = [
         shortLabel: 'Limpieza · Office',
         title: 'PC, Laptops y Software',
         subtitle: 'Mantenimiento físico, mejoras de rendimiento y programas listos.',
-        image: '/images/services/limpieza-pc.jpg',
+        image: '/images/services/limpieza-pc.webp',
         imageFit: 'cover',
         alt: 'Limpieza y mantenimiento de PC y laptop - DomiTech Tumbes',
         items: [
@@ -165,18 +168,21 @@ export const PLANS = [
 export const TRUST_ITEMS = [
     {
         number: '01',
+        icon: 'camera',
         title: 'Fotos del proceso',
-        text: 'Te mostramos cómo trabajamos tu consola o PC.',
+        text: 'Te mostramos cómo trabajamos tu consola o PC paso a paso.',
     },
     {
         number: '02',
+        icon: 'shield',
         title: 'Sin sorpresas',
-        text: 'Nada se cambia ni se cobra sin tu autorización.',
+        text: 'Nada se cambia ni se cobra sin tu autorización previa.',
     },
     {
         number: '03',
+        icon: 'mappin',
         title: 'Atención en Tumbes',
-        text: 'Trato directo, honesto y prueba antes de entregar.',
+        text: 'Trato directo, honesto y prueba completa antes de entregar.',
     },
 ];
 
@@ -187,22 +193,30 @@ export const TRUST_ITEMS = [
 export const QUICK_TOPICS = [
     {
         id: 'flasheo',
+        icon: 'gamepad',
         label: 'Flasheo PS2 / PS3 / PS4',
+        sub: 'Fortuna, HEN, CFW y GoldHEN',
         message: 'Hola DomiTech, estoy en Tumbes y quiero cotizar flasheo para mi PlayStation.',
     },
     {
         id: 'consola',
+        icon: 'wrench',
         label: 'Mantenimiento Consolas',
+        sub: 'Limpieza + Arctic MX-4 o MX-6',
         message: 'Hola DomiTech, estoy en Tumbes y quiero mantenimiento para mi PS2 / PS3 / PS4.',
     },
     {
         id: 'pc',
+        icon: 'laptop',
         label: 'Limpieza / Mejora PC o Laptop',
+        sub: 'SSD, RAM y optimización',
         message: 'Hola DomiTech, estoy en Tumbes y quiero limpieza, optimización o mejora para mi PC / laptop.',
     },
     {
         id: 'office',
+        icon: 'monitor',
         label: 'Activación Office / Windows',
+        sub: 'Formateo, drivers y Office',
         message: 'Hola DomiTech, estoy en Tumbes y necesito activación de Office o instalación de Windows.',
     },
 ];
