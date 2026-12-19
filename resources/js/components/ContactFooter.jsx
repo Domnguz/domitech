@@ -21,31 +21,31 @@ export default function ContactFooter() {
     return (
         <footer
             id="contacto"
-            className="bg-tech-grid relative flex flex-col justify-between overflow-hidden border-t border-white/10 bg-[#050608] py-14 text-white lg:min-h-[560px] lg:py-20"
+            className="domi-section bg-tech-grid relative flex flex-col justify-between overflow-hidden border-t border-white/10 bg-[#050608] py-5 text-white sm:py-8 md:py-10"
         >
-            {/* Luz ambiental cálida superior */}
+            {/* Luz ambiental cálida */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_42%_at_25%_35%,rgba(193,122,75,0.14),transparent_68%)]"
             />
 
-            <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8">
-                <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
+            <div className="domi-container relative z-10 flex flex-1 flex-col justify-center">
+                <div className="grid gap-4 sm:gap-6 md:grid-cols-[0.92fr_1.08fr] md:items-center md:gap-8 lg:gap-12">
                     {/* IZQUIERDA: LLAMADO A LA ACCIÓN + REDES */}
                     <Reveal variant="up">
-                        <p className="font-brand text-[10px] font-bold uppercase tracking-[0.24em] text-[#d9915f]">
+                        <p className="font-brand text-[9.5px] font-bold uppercase tracking-[0.22em] text-[#d9915f] sm:text-[10px]">
                             Contacto directo · {BRAND.city}
                         </p>
-                        <h2 className="font-brand mt-2 text-[clamp(26px,6vw,48px)] font-black uppercase leading-[0.95] tracking-[-0.03em] text-white">
+                        <h2 className="font-brand mt-1.5 text-[clamp(22px,min(5.2vw,4.3dvh),46px)] font-black uppercase leading-[0.95] tracking-[-0.03em] text-white sm:mt-2">
                             Escríbenos y{' '}
                             <span className="text-copper">cotiza rápido.</span>
                         </h2>
-                        <p className="mt-3 max-w-[460px] text-[14.5px] leading-relaxed text-neutral-300 sm:text-[15.5px]">
+                        <p className="mt-2 max-w-[460px] text-[13px] leading-snug text-neutral-300 sm:mt-3 sm:text-[14.5px] sm:leading-relaxed">
                             Elige el servicio que necesitas y se abrirá tu consulta lista por WhatsApp sin rodeos.
                         </p>
 
-                        <div className="mt-6 flex flex-wrap gap-2.5 text-xs text-neutral-200">
-                            <span className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5">
+                        <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-neutral-200 sm:mt-5 sm:gap-2.5 sm:text-xs">
+                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-2.5 py-1.5 sm:px-3.5 sm:py-2">
                                 <MapPin className="h-3.5 w-3.5 text-[#d9915f]" />
                                 {BRAND.city}
                             </span>
@@ -55,7 +55,7 @@ export default function ContactFooter() {
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 transition-colors hover:border-[#d9915f]/60 hover:text-white"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-2.5 py-1.5 transition-colors hover:border-[#d9915f]/60 hover:text-white sm:px-3.5 sm:py-2"
                             >
                                 <Phone className="h-3.5 w-3.5 text-[#d9915f]" />
                                 {BRAND.phoneDisplay}
@@ -63,16 +63,16 @@ export default function ContactFooter() {
                         </div>
 
                         {/* REDES SOCIALES OFICIALES */}
-                        <div className="mt-4 flex flex-wrap items-center gap-2.5 text-xs">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] sm:mt-3 sm:gap-2.5 sm:text-xs">
                             <a
                                 href={BRAND.tiktokUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#0e1015] px-3.5 py-2 font-semibold text-neutral-200 transition-all hover:-translate-y-0.5 hover:border-[#25F4EE]/55 hover:text-white"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0e1015] px-2.5 py-1.5 font-semibold text-neutral-200 transition-all hover:-translate-y-0.5 hover:border-[#25F4EE]/55 hover:text-white sm:px-3.5 sm:py-2"
                             >
                                 <svg
-                                    width="14"
-                                    height="14"
+                                    width="13"
+                                    height="13"
                                     viewBox="0 0 24 24"
                                     fill="currentColor"
                                     aria-hidden="true"
@@ -83,10 +83,10 @@ export default function ContactFooter() {
                                 TikTok: {BRAND.tiktokHandle}
                             </a>
 
-                            <span className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#0e1015] px-3.5 py-2 font-semibold text-neutral-200">
+                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-[#0e1015] px-2.5 py-1.5 font-semibold text-neutral-200 sm:px-3.5 sm:py-2">
                                 <svg
-                                    width="14"
-                                    height="14"
+                                    width="13"
+                                    height="13"
                                     viewBox="0 0 24 24"
                                     fill="currentColor"
                                     aria-hidden="true"
@@ -99,30 +99,30 @@ export default function ContactFooter() {
                         </div>
                     </Reveal>
 
-                    {/* DERECHA: 4 BOTONES RÁPIDOS DIRECTOS A WHATSAPP */}
-                    <div className="grid gap-3 sm:grid-cols-2">
+                    {/* DERECHA: 4 BOTONES RÁPIDOS (2x2 EN MÓVIL, TABLET Y PC PARA NO ALARGAR LA PANTALLA) */}
+                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
                         {QUICK_TOPICS.map((topic, idx) => {
                             const Icon = TOPIC_ICONS[topic.icon] ?? Gamepad2;
                             return (
-                                <Reveal key={topic.id} variant="up" delay={idx * 70}>
+                                <Reveal key={topic.id} variant="up" delay={idx * 65}>
                                     <a
                                         href={buildWhatsappUrl(topic.message)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-white/12 bg-[#0e1014]/90 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#d9915f]/70 hover:bg-[#171310] hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)]"
+                                        className="group flex h-full flex-col justify-between gap-2 rounded-xl border border-white/12 bg-[#0e1014]/90 p-3 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#d9915f]/70 hover:bg-[#171310] hover:shadow-[0_14px_30px_rgba(0,0,0,0.45)] sm:gap-3 sm:rounded-2xl sm:p-4"
                                     >
-                                        <div className="flex items-center justify-between gap-2">
-                                            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#e2a77c] transition-colors group-hover:border-[#d9915f]/40 group-hover:bg-[#c17a4b]/20">
-                                                <Icon className="h-4 w-4" />
+                                        <div className="flex items-center justify-between gap-1.5">
+                                            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#e2a77c] transition-colors group-hover:border-[#d9915f]/40 group-hover:bg-[#c17a4b]/20 sm:h-9 sm:w-9 sm:rounded-xl">
+                                                <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                                             </span>
-                                            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#d9915f] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#d9915f] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
                                         </div>
                                         <div>
-                                            <span className="font-brand block text-[11.5px] font-bold uppercase tracking-[0.04em] text-white">
+                                            <span className="font-brand block text-[10px] font-bold uppercase leading-tight tracking-[0.03em] text-white sm:text-[11.5px]">
                                                 {topic.label}
                                             </span>
                                             {topic.sub && (
-                                                <span className="mt-0.5 block text-[12.5px] text-neutral-400">
+                                                <span className="mt-0.5 block text-[11px] leading-tight text-neutral-400 sm:text-[12.5px]">
                                                     {topic.sub}
                                                 </span>
                                             )}
@@ -136,9 +136,9 @@ export default function ContactFooter() {
             </div>
 
             {/* COPYRIGHT MÍNIMO */}
-            <div className="relative z-10 mx-auto mt-10 w-full max-w-[1320px] border-t border-white/10 px-4 pt-5 text-center text-[11.5px] text-neutral-500 sm:flex sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <div className="domi-container relative z-10 mt-4 border-t border-white/10 pt-3 text-center text-[10.5px] text-neutral-500 sm:mt-6 sm:flex sm:items-center sm:justify-between sm:pt-4 sm:text-[11.5px]">
                 <span>© {new Date().getFullYear()} DomiTech · Tumbes, Perú</span>
-                <span className="mt-1 block sm:mt-0">
+                <span className="mt-0.5 block sm:mt-0">
                     Flasheo PS2 · PS3 · PS4 · Mantenimiento · PC, Laptop y Office
                 </span>
             </div>

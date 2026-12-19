@@ -8,6 +8,37 @@
     --domi-copper: #a06037;
     --domi-copper-bright: #d9915f;
     --domi-copper-soft: #f3c19b;
+    --nav-h: 56px;
+}
+
+@media (min-width: 640px) {
+    :root {
+        --nav-h: 62px;
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --nav-h: 66px;
+    }
+}
+
+@media (min-width: 1920px) {
+    :root {
+        --nav-h: 74px;
+    }
+    html {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 2560px) {
+    :root {
+        --nav-h: 84px;
+    }
+    html {
+        font-size: 21px;
+    }
 }
 
 * {
@@ -16,7 +47,15 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 72px;
+    scroll-padding-top: var(--nav-h);
+    scroll-snap-type: y proximity;
+}
+
+/* En tabletas y TV/escritorio con altura suficiente, encajar cada sección limpiamente al bajar */
+@media (min-width: 768px) and (min-height: 680px) {
+    html {
+        scroll-snap-type: y mandatory;
+    }
 }
 
 html,
@@ -30,7 +69,7 @@ body,
 }
 
 body {
-    min-width: 320px;
+    min-width: 300px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -50,6 +89,35 @@ a {
     font-family: 'Orbitron', sans-serif;
 }
 
+/* Contenedor fluido adaptado desde celular pequeño (320px) hasta TV 4K */
+.domi-container {
+    width: 100%;
+    max-width: min(94vw, 1340px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(12px, 3vw, 32px);
+    padding-right: clamp(12px, 3vw, 32px);
+}
+
+@media (min-width: 1680px) {
+    .domi-container {
+        max-width: min(90vw, 1540px);
+    }
+}
+
+@media (min-width: 2400px) {
+    .domi-container {
+        max-width: min(88vw, 1920px);
+    }
+}
+
+/* Cada sección ocupa exactamente una pantalla visible debajo de la barra superior */
+.domi-section {
+    min-height: calc(100dvh - var(--nav-h));
+    scroll-snap-align: start;
+    scroll-margin-top: var(--nav-h);
+}
+
 .text-metal {
     background: linear-gradient(95deg, #ffffff 0%, #d4d8dc 45%, #8a9096 100%);
     -webkit-background-clip: text;
@@ -64,7 +132,7 @@ a {
     color: transparent;
 }
 
-/* Texturas arquitectónicas ligeras (100% CSS, sin imágenes extra) */
+/* Texturas arquitectónicas ligeras (100% CSS) */
 .bg-tech-grid {
     background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
@@ -77,7 +145,6 @@ a {
     background-size: 24px 24px;
 }
 
-/* Borde cobrizo premium con brillo sutil */
 .copper-ring {
     box-shadow:
         0 0 0 1px rgba(217, 145, 95, 0.35),
@@ -152,6 +219,7 @@ a {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+        scroll-snap-type: none;
     }
     .animate-scroll-cue,
     .animate-wheel-drop,
